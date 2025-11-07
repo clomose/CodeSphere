@@ -1,0 +1,44 @@
+services:
+  kafka:
+    image: apache/kafka:4.1.0
+    container_name: kafka
+    ports:
+      - "9092:9092"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+  
+  python-runner:
+    build:
+      context: ./Dockerfiles
+      dockerfile: Dockerfile.python
+    container_name: python-runner
+    stdin_open: true
+    tty: true
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+  
+  java-runner:
+    build:
+      context: ./Dockerfiles
+      dockerfile: Dockerfile.java
+    container_name: java-runner
+    stdin_open: true
+    tty: true
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+
+  cpp-runner:
+    build:
+      context: ./Dockerfiles
+      dockerfile: Dockerfile.cpp
+    container_name: cpp-runner
+    stdin_open: true
+    tty: true
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+
+  
