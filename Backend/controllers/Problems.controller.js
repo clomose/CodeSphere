@@ -116,6 +116,7 @@ export const updateProblem = async(req,res) => {
                 output : x.output,
                 isHidden : x.isHidden && true
             }))
+            await TestCase.insertMany(test);
         }
 
         res.status(200).json({

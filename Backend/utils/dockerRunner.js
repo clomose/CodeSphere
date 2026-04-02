@@ -7,8 +7,8 @@ const execAsync = promisify(exec);
 
 export const runCodeInDocker = async(code,language,input="") => {
     const tempDir = path.join(__dirname,'../temp');
-    if(fs.existsSync(tempDir)){
-        fs.mkdirSync(tempDir);
+    if(!fs.existsSync(tempDir)){
+        fs.mkdirSync(tempDir,{recursive : true});
     }
 
     const settings = {
@@ -51,6 +51,8 @@ export const runCodeInDocker = async(code,language,input="") => {
         if (err.killed) return { error: 'Execution timed out (limit 5s)' };
         return { error: err.stderr || 'Execution failed' };
     }finally{
-        fs.unlinkSync(filePath)
+        if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+        }
     }
 }
