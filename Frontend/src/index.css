@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0f172a;
+  /* Slate 900 - Darker, richer blue */
+  --color-bg-secondary: #1e293b;
+  /* Slate 800 */
+  --color-bg-tertiary: #334155;
+  /* Slate 700 */
+  --color-text-primary: #f1f5f9;
+  /* Slate 100 */
+  --color-text-secondary: #94a3b8;
+  /* Slate 400 */
+
+  --color-accent-primary: #818cf8;
+  /* Indigo 400 */
+  --color-accent-secondary: #c084fc;
+  /* Purple 400 */
+  --color-border-color: #334155;
+  /* Slate 700 */
+
+  --color-success: #4ade80;
+  /* Green 400 */
+  --color-error: #f87171;
+  /* Red 400 */
+
+  --animate-slide-up: slide-up 0.3s ease-out;
+
+  @keyframes slide-up {
+    0% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-bg-secondary/70 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-hover {
+    @apply hover:bg-bg-secondary/90 transition-all duration-300;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg-primary text-text-primary font-sans antialiased;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-bg-secondary rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-border-color;
+}
